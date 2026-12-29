@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edexcel GCSE Science Hub | Biology & Chemistry</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body data-subject="biology">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">S</div>
+      <div>
+        <h1>Edexcel GCSE Science</h1>
+        <p class="subtitle">Combined &amp; Triple Revision Hub</p>
+      </div>
+    </div>
+
+    <div class="subject-toggle" role="tablist" aria-label="Select Subject">
+      <button class="subject-btn active" data-subject="biology" role="tab" aria-selected="true">Biology</button>
+      <button class="subject-btn" data-subject="chemistry" role="tab" aria-selected="false">Chemistry</button>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="themeToggleBtn" class="icon-btn" title="Toggle dark/light mode" aria-label="Toggle theme">Theme</button>
+      <button id="portalToggleBtn" class="portal-btn">Teacher Portal</button>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <button class="nav-tab active" data-view="dashboard">Dashboard</button>
+    <button class="nav-tab" data-view="topics">Revision Notes</button>
+    <button class="nav-tab" data-view="flashcards">Flashcards</button>
+    <button class="nav-tab" data-view="quiz">Practice Quiz</button>
+    <button class="nav-tab" data-view="manager" id="managerNavTab">Teacher Portal</button>
+  </nav>
+
+  <main class="container">
+    <section id="view-dashboard" class="view active">
+      <div class="hero-card">
+        <div>
+          <span class="badge" id="heroBadge">Edexcel Biology (1BI0)</span>
+          <h2 id="heroTitle">Master GCSE Biology with focused revision</h2>
+          <p id="heroSubtitle">Track topic mastery, revise high-yield notes, flip flashcards, and test yourself with exam-style questions.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box"><span class="stat-value" id="statTopics">0</span><span class="stat-label">Topics</span></div>
+          <div class="stat-box"><span class="stat-value" id="statCards">0</span><span class="stat-label">Flashcards</span></div>
+          <div class="stat-box"><span class="stat-value" id="statQuestions">0</span><span class="stat-label">Questions</span></div>
+          <div class="stat-box"><span class="stat-value" id="statMastery">0%</span><span class="stat-label">Mastery</span></div>
+        </div>
+      </div>
+
+      <div class="progress-panel card">
+        <div class="panel-header">
+          <h3>Overall Subject Progress</h3>
+          <span id="progressSummaryText" class="muted">0 of 0 topics completed</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="overallProgressBar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <div class="card action-card" data-jump="topics">
+          <h3>Revision Notes</h3>
+          <p>Concise Edexcel specification notes, key definitions, and exam tips.</p>
+          <span class="link-text">Open notes &rarr;</span>
+        </div>
+        <div class="card action-card" data-jump="flashcards">
+          <h3>Active Recall Flashcards</h3>
+          <p>Flip cards by topic and mark each concept as mastered or needs review.</p>
+          <span class="link-text">Start flashcards &rarr;</span>
+        </div>
+        <div class="card action-card" data-jump="quiz">
+          <h3>Exam-Style Quiz</h3>
+          <p>Instant feedback with detailed explanations and score tracking.</p>
+          <span class="link-text">Take quiz &rarr;</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-header">
+          <h3>Recent Quiz Activity</h3>
+          <button id="clearHistoryBtn" class="ghost-btn small">Clear History</button>
+        </div>
+        <div id="recentActivityList" class="activity-list"></div>
+      </div>
+    </section>
+
+    <section id="view-topics" class="view">
+      <div class="section-header">
+        <div>
+          <h2 id="topicsHeading">Biology Revision Notes</h2>
+          <p class="muted">Filter by keyword or toggle mastery as you revise.</p>
+        </div>
+        <input type="search" id="topicSearchInput" class="input search-input" placeholder="Search topics or notes..." />
+      </div>
+      <div id="topicsGrid" class="topics-grid"></div>
+    </section>
+
+    <section id="view-flashcards" class="view">
+      <div class="section-header">
+        <div>
+          <h2>Active Recall Flashcards</h2>
+          <p class="muted">Click the card (or press Space) to flip between question and answer.</p>
+        </div>
+        <select id="flashcardTopicFilter" class="input"></select>
+      </div>
+      <div class="flashcard-stage">
+        <div class="flashcard-meta">
+          <span id="flashcardCounter">Card 0 of 0</span>
+          <span id="flashcardTopicBadge" class="badge">Topic</span>
+        </div>
+        <div id="flashcardEl" class="flashcard" tabindex="0" role="button" aria-label="Flip flashcard">
+          <div class="flashcard-inner">
+            <div class="flashcard-front">
+              <span class="card-side-label">QUESTION</span>
+              <p id="flashcardFrontText">No flashcards available for this filter.</p>
+            </div>
+            <div class="flashcard-back">
+              <span class="card-side-label">ANSWER</span>
+              <p id="flashcardBackText">Add flashcards from the Teacher Portal.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flashcard-controls">
+          <button id="prevCardBtn" class="secondary-btn">&larr; Previous</button>
+          <button id="flipCardBtn" class="primary-btn">Flip Card</button>
+          <button id="nextCardBtn" class="secondary-btn">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-quiz" class="view">
+      <div class="section-header">
+        <div>
+          <h2>Practice Quiz</h2>
+          <p class="muted">Test your knowledge with instant marking and explanations.</p>
+        </div>
+        <div class="inline-controls">
+          <select id="quizTopicFilter" class="input"></select>
+          <button id="restartQuizBtn" class="secondary-btn">Restart</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="card quiz-card"></div>
+    </section>
+
+    <section id="view-manager" class="view">
+      <div class="section-header">
+        <div>
+          <h2>Teacher Portal &amp; Resource Manager</h2>
+          <p class="muted">Add, edit, export, or reset Biology and Chemistry revision resources. Saved automatically in browser storage.</p>
+        </div>
+        <div class="inline-controls">
+          <button id="exportDataBtn" class="secondary-btn">Export JSON</button>
+          <button id="resetDataBtn" class="danger-btn">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="manager-grid">
+        <div class="card">
+          <h3>Add Revision Topic</h3>
+          <form id="addTopicForm" class="stack-form">
+            <label>Subject
+              <select name="subject" class="input" required>
+                <option value="biology">Biology</option>
+                <option value="chemistry">Chemistry</option>
+              </select>
+            </label>
+            <label>Topic Code (e.g., B1.4)<input name="code" class="input" placeholder="B1.4" required /></label>
+            <label>Title<input name="title" class="input" placeholder="Enzymes &amp; Active Sites" required /></label>
+            <label>Summary Notes<textarea name="summary" class="input" rows="3" placeholder="Write concise key points..." required></textarea></label>
+            <label>Key Exam Tip<input name="examTip" class="input" placeholder="Mention lock-and-key model..." /></label>
+            <button type="submit" class="primary-btn">Save Topic</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Add Flashcard</h3>
+          <form id="addFlashcardForm" class="stack-form">
+            <label>Subject
+              <select name="subject" class="input" required>
+                <option value="biology">Biology</option>
+                <option value="chemistry">Chemistry</option>
+              </select>
+            </label>
+            <label>Topic Name<input name="topic" class="input" placeholder="Cell Biology" required /></label>
+            <label>Front (Question)<textarea name="front" class="input" rows="2" required></textarea></label>
+            <label>Back (Answer)<textarea name="back" class="input" rows="2" required></textarea></label>
+            <button type="submit" class="primary-btn">Save Flashcard</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Add Quiz Question</h3>
+          <form id="addQuestionForm" class="stack-form">
+            <label>Subject
+              <select name="subject" class="input" required>
+                <option value="biology">Biology</option>
+                <option value="chemistry">Chemistry</option>
+              </select>
+            </label>
+            <label>Topic Name<input name="topic" class="input" placeholder="Atomic Structure" required /></label>
+            <label>Question<textarea name="question" class="input" rows="2" required></textarea></label>
+            <label>Option A<input name="opt0" class="input" required /></label>
+            <label>Option B<input name="opt1" class="input" required /></label>
+            <label>Option C<input name="opt2" class="input" required /></label>
+            <label>Option D<input name="opt3" class="input" required /></label>
+            <label>Correct Option
+              <select name="correctIndex" class="input" required>
+                <option value="0">Option A</option>
+                <option value="1">Option B</option>
+                <option value="2">Option C</option>
+                <option value="3">Option D</option>
+              </select>
+            </label>
+            <label>Explanation<input name="explanation" class="input" required /></label>
+            <button type="submit" class="primary-btn">Save Question</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-header">
+          <h3>Manage Existing Resources</h3>
+          <select id="managerFilterSubject" class="input">
+            <option value="biology">Biology</option>
+            <option value="chemistry">Chemistry</option>
+          </select>
+        </div>
+        <div id="managerResourceList" class="resource-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="flashcards.js"></script>
+  <script src="quiz.js"></script>
+  <script src="manager.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
